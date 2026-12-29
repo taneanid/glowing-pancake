@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Investment Report</title>
 <style>
-body{background:#fff;color:#111;font:14px/1.5 -apple-system,sans-serif;text-align:left;padding:16px;margin:0;max-width:480px}
+body{background:#fff;color:#111;font:14px/1.5 -apple-system,sans-serif;text-align:left;padding:16px;margin:0;max-width:520px}
 h1{font-size:20px;margin:0 0 2px}
 h2{font-size:15px;margin:16px 0 6px;padding-top:10px;border-top:1px solid #e5e5e5}
+h2 a,small a{color:#111;text-decoration:underline}
 p,ul,li,table,th,td{text-align:left;margin:0 0 6px}
 ul{padding-left:16px}
 small{color:#555;font-size:12px;display:block;margin-bottom:6px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border-bottom:1px solid #e5e5e5;padding:4px 2px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th,td{border-bottom:1px solid #e5e5e5;padding:5px 6px 5px 0}
 button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-size:12px;margin:4px 0 8px}
 </style>
 </head>
@@ -21,31 +23,42 @@ button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-si
 <small id="meta">Memuat data...</small>
 <button id="btn-refresh" type="button">Refresh Live</button>
 
-<h2>Emas</h2>
+<h2 id="h-gold">Emas</h2>
 <p id="gold-sell">Sell (Buyback) Galeri 24 10g: memuat...</p>
 <p id="gold-pnl">Gain/Loss: memuat...</p>
 <p id="gold-bep">BEP: memuat...</p>
-<small>Sumber: galeri24.co.id/harga-emas (via data.json harian)</small>
+<small id="src-gold">Sumber: Galeri 24</small>
 
-<h2>USD IDR (Modal Rp10.000.000)</h2>
+<h2 id="h-usd">USD IDR (Modal Rp10.000.000)</h2>
 <p id="usd-last">USD/IDR terakhir: memuat...</p>
+<p id="usd-spread">Spread BI (Jual / Beli): memuat...</p>
 <ul id="usd-list"></ul>
-<small>Sumber: api.frankfurter.dev</small>
+<small id="src-usd">Sumber: Frankfurter &amp; Bank Indonesia</small>
 
-<h2>Inflasi Kedepan</h2>
+<h2 id="h-inf">Inflasi Kedepan</h2>
 <p id="inf-live">Memuat inflasi tahunan RI...</p>
-<small>Sumber: api.worldbank.org (FP.CPI.TOTL.ZG / IDN)</small>
+<small id="src-inf">Sumber: World Bank API</small>
 
-<h2>Future Komoditas</h2>
+<h2 id="h-fut">Future Komoditas</h2>
+<div class="wrap">
 <table>
-<thead><tr><th>Item</th><th>Harga Live</th></tr></thead>
+<thead>
+<tr>
+<th>Item</th>
+<th>Live</th>
+<th>Kemarin</th>
+<th>1Mgg</th>
+<th>1Bln</th>
+<th>Beli / Jual</th>
+</tr>
+</thead>
 <tbody id="fut-body"></tbody>
 </table>
-<small>Sumber: https://yahoo.com (via data.json harian; bawang cek hargapangan.id)</small>
+</div>
+<small id="src-fut">Sumber: Yahoo Finance Futures &amp; PIHPS Pangan</small>
 
 <h2>Dampak Harga Konsumen</h2>
 <ul id="impact-list"></ul>
-
 <script>
 (() => {
   const BUY_GOLD_K = 24225;
@@ -56,22 +69,39 @@ button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-si
     ["1 Jan 2026", 16675.00]
   ];
   const FUTURES = [
-    ["Emas (GC=F)", "GC=F", "USD/oz"],
-    ["Perak (SI=F)", "SI=F", "USD/oz"],
-    ["Minyak WTI (CL=F)", "CL=F", "USD/bbl"],
-    ["Minyak Brent (BZ=F)", "BZ=F", "USD/bbl"],
-    ["Beras cwt (ZR=F)", "ZR=F", "USD/cwt"],
-    ["Kedelai (ZS=F)", "ZS=F", "USd/bu"],
-    ["Minyak Kedelai (ZL=F)", "ZL=F", "USd/lb"],
-    ["Bungkil Kedelai (ZM=F)", "ZM=F", "USD/st"],
-    ["Gandum CBOT (ZW=F)", "ZW=F", "USd/bu"],
-    ["Gandum KC HRW (KE=F)", "KE=F", "USd/bu"]
+    ["Emas", "GC=F", "USD/oz"],
+    ["Perak", "SI=F", "USD/oz"],
+    ["Minyak WTI", "CL=F", "USD/bbl"],
+    ["Minyak Brent", "BZ=F", "USD/bbl"],
+    ["Beras cwt", "ZR=F", "USD/cwt"],
+    ["Kedelai", "ZS=F", "USd/bu"],
+    ["Minyak Kedelai", "ZL=F", "USd/lb"],
+    ["Bungkil Kedelai", "ZM=F", "USD/st"],
+    ["Gandum CBOT", "ZW=F", "USd/bu"],
+    ["Gandum KC HRW", "KE=F", "USd/bu"]
   ];
 
   const P = "https://";
-  const URL_FX = P + ["api", "frankfurter", "dev"].join(".") + "/v1/latest?base=USD&symbols=IDR";
-  const URL_WB = P + ["api", "worldbank", "org"].join(".") + "/v2/country/IDN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5";
+  const LINK_GOLD = P + ["galeri24", "co", "id"].join(".") + "/harga-emas";
+  const LINK_BI = P + ["www", "bi", "go", "id"].join(".") + "/id/statistik/informasi-kurs/transaksi-bi/default.aspx";
+  const LINK_FX = P + ["api", "frankfurter", "dev"].join(".") + "/v1/latest?base=USD&symbols=IDR";
+  const LINK_WB = P + ["api", "worldbank", "org"].join(".") + "/v2/country/IDN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5";
+  const LINK_YF = P + ["finance", "yahoo", "com"].join(".") + "/quote/";
+  const LINK_PIHPS = P + ["www", "bi", "go", "id"].join(".") + "/hargapangan";
+
+  const mkA = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
+  document.getElementById("h-gold").innerHTML = `Emas — ${mkA(LINK_GOLD, "Galeri 24")}`;
+  document.getElementById("src-gold").innerHTML = `Sumber: ${mkA(LINK_GOLD, "galeri24.co.id/harga-emas")}`;
+  document.getElementById("h-usd").innerHTML = `USD IDR (Modal Rp10.000.000) — ${mkA(LINK_BI, "Kurs BI")}`;
+  document.getElementById("src-usd").innerHTML = `Sumber: ${mkA(LINK_FX, "Frankfurter")} &amp; ${mkA(LINK_BI, "Bank Indonesia")}`;
+  document.getElementById("h-inf").innerHTML = `Inflasi Kedepan — ${mkA(LINK_WB, "World Bank")}`;
+  document.getElementById("src-inf").innerHTML = `Sumber: ${mkA(LINK_WB, "FP.CPI.TOTL.ZG / IDN")}`;
+  document.getElementById("h-fut").innerHTML = `Future Komoditas — ${mkA(LINK_YF + "GC%3DF", "Yahoo Finance")}`;
+  document.getElementById("src-fut").innerHTML = `Bawang cek ${mkA(LINK_PIHPS, "PIHPS Pangan BI")}`;
+
   const fmt = (n) => Math.round(n).toLocaleString("id-ID");
+  const fmtNum = (n) =>
+    typeof n === "number" ? n.toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "-";
 
   async function fetchDailyJson() {
     const r = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
@@ -80,7 +110,7 @@ button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-si
   }
 
   async function fetchUsdIdr() {
-    const r = await fetch(URL_FX, { cache: "no-store" });
+    const r = await fetch(LINK_FX, { cache: "no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const j = await r.json();
     if (!j?.rates?.IDR) throw new Error("Rate kosong");
@@ -88,14 +118,13 @@ button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-si
   }
 
   async function fetchInflation() {
-    const r = await fetch(URL_WB, { cache: "no-store" });
+    const r = await fetch(LINK_WB, { cache: "no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const j = await r.json();
     const rows = (j?.[1] || []).filter((x) => typeof x.value === "number").slice(0, 3);
     if (!rows.length) throw new Error("Data kosong");
     return rows.map((x) => `${x.date}: ${x.value.toFixed(2)}%`).join(" | ");
   }
-
   function render(s) {
     document.getElementById("meta").textContent = `Tanggal: ${s.date} | Update: ${s.fetchedAt}`;
 
@@ -111,13 +140,13 @@ button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-si
           ? "Status: sudah melewati titik beli 24225 K."
           : `Butuh naik +${needPct}% (+${BUY_GOLD_K - s.goldSellK} K) ke 24225 K.`;
     } else {
-      document.getElementById("gold-sell").textContent = `Belum terbaca (${s.goldErr || "jalankan Actions dulu"})`;
+      document.getElementById("gold-sell").textContent = `Belum terbaca (${s.goldErr || "tunggu update"})`;
       document.getElementById("gold-pnl").textContent = "Gain/Loss: -";
       document.getElementById("gold-bep").textContent = "BEP: -";
     }
 
     if (s.usd?.rate) {
-      document.getElementById("usd-last").innerHTML = `USD/IDR terakhir (${s.usd.date}): <b>Rp${fmt(s.usd.rate)}</b>`;
+      document.getElementById("usd-last").innerHTML = `Kurs tengah (${s.usd.date}): <b>Rp${fmt(s.usd.rate)}</b>`;
       document.getElementById("usd-list").innerHTML = USD_ENTRY.map(([tgl, kurs]) => {
         const usd = MODAL_RP / kurs;
         const now = usd * s.usd.rate;
@@ -131,24 +160,48 @@ button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-si
       document.getElementById("usd-list").innerHTML = "";
     }
 
+    if (s.usdBi) {
+      const spPct = ((s.usdBi.spread / s.usdBi.buy) * 100).toFixed(2);
+      document.getElementById("usd-spread").innerHTML =
+        `Kurs Transaksi BI — Beli: <b>Rp${fmt(s.usdBi.buy)}</b> | Jual: <b>Rp${fmt(s.usdBi.sell)}</b> | Spread: <b>Rp${fmt(s.usdBi.spread)} (${spPct}%)</b>`;
+    } else {
+      document.getElementById("usd-spread").textContent =
+        "Spread BI: tidak terbaca otomatis (cek langsung lewat tautan Kurs BI di atas).";
+    }
+
     document.getElementById("inf-live").textContent = s.inf
       ? `IHK tahunan RI (World Bank): ${s.inf}`
       : `Gagal fetch inflasi (${s.infErr || "offline"})`;
 
     document.getElementById("fut-body").innerHTML = FUTURES.map(([label, ticker, unit]) => {
-      const val = s.futures?.[ticker];
-      return `<tr><td>${label}</td><td>${typeof val === "number" ? `${val.toLocaleString("id-ID", { maximumFractionDigits: 2 })} ${unit}` : "-"}</td></tr>`;
+      const row = s.futures?.[ticker];
+      const obj = row && typeof row === "object" ? row : { price: row };
+      const qUrl = LINK_YF + encodeURIComponent(ticker);
+      const bidAsk =
+        typeof obj.bid === "number" || typeof obj.ask === "number"
+          ? `${fmtNum(obj.bid)} / ${fmtNum(obj.ask)}`
+          : "-";
+      return (
+        `<tr>` +
+        `<td>${mkA(qUrl, label)} (${unit})</td>` +
+        `<td><b>${fmtNum(obj.price)}</b></td>` +
+        `<td>${fmtNum(obj.prev)}</td>` +
+        `<td>${fmtNum(obj.week)}</td>` +
+        `<td>${fmtNum(obj.month)}</td>` +
+        `<td>${bidAsk}</td>` +
+        `</tr>`
+      );
     }).join("");
 
-    const brent = s.futures?.["BZ=F"];
-    const wheat = s.futures?.["ZW=F"];
-    const soy = s.futures?.["ZS=F"];
+    const brent = s.futures?.["BZ=F"]?.price ?? s.futures?.["BZ=F"];
+    const wheat = s.futures?.["ZW=F"]?.price ?? s.futures?.["ZW=F"];
+    const soy = s.futures?.["ZS=F"]?.price ?? s.futures?.["ZS=F"];
     const fxTxt = s.usd?.rate ? `Rp${fmt(s.usd.rate)}` : "-";
     document.getElementById("impact-list").innerHTML =
       `<li>Panen &amp; kelangkaan: pasokan bawang/cabai sensitif curah hujan sebelum panen raya.</li>` +
       `<li>Hari besar: permintaan pangan naik menjelang hari besar nasional/keagamaan.</li>` +
       `<li>Kebijakan: operasi pasar pangan dan BI-Rate menahan tekanan harga eceran.</li>` +
-      `<li>USD/IDR (${fxTxt}): Brent ${brent ?? "-"}, Kedelai ${soy ?? "-"}, Gandum ${wheat ?? "-"} memengaruhi BBM non-subsidi, tahu-tempe, dan terigu.</li>`;
+      `<li>USD/IDR (${fxTxt}): Brent ${fmtNum(brent)}, Kedelai ${fmtNum(soy)}, Gandum ${fmtNum(wheat)} memengaruhi BBM non-subsidi, tahu-tempe, dan terigu.</li>`;
   }
 
   async function load() {
@@ -163,6 +216,7 @@ button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-si
       date: "-",
       fetchedAt: "-",
       goldSellK: null,
+      usdBi: null,
       futures: {}
     };
 
@@ -171,6 +225,7 @@ button{background:#fff;color:#111;border:1px solid #111;padding:4px 10px;font-si
       state.fetchedAt = dRes.value.fetchedAt || "-";
       state.goldSellK = dRes.value.goldSellK;
       state.goldErr = dRes.value.goldErr;
+      state.usdBi = dRes.value.usdBi || null;
       state.futures = dRes.value.futures || {};
     } else {
       state.goldErr = dRes.reason?.message;
