@@ -1,17 +1,88 @@
 {
   "date": "2026-12-29",
-  "fetchedAt": "06.29 WIB",
-  "goldSellK": 21898,
+  "fetchedAt": "18.31 WIB",
+  "goldSellK": 21799,
+  "usdBi": null,
   "futures": {
-    "GC=F": 3609.9,
-    "SI=F": 42.14,
-    "CL=F": 80.13,
-    "BZ=F": 88.05,
-    "ZR=F": 19.82,
-    "ZS=F": 1254.5,
-    "ZL=F": 58.71,
-    "ZM=F": 338,
-    "ZW=F": 537.5,
-    "KE=F": 579.5
+    "GC=F": {
+      "price": 3602.6,
+      "prev": 3603.10009765625,
+      "week": 3607.300048828125,
+      "month": 3639.60009765625,
+      "bid": null,
+      "ask": null
+    },
+    "SI=F": {
+      "price": 42.53,
+      "prev": 41.553001403808594,
+      "week": 40.97700119018555,
+      "month": 43.16699981689453,
+      "bid": null,
+      "ask": null
+    },
+    "CL=F": {
+      "price": 80.29,
+      "prev": 79.88999938964844,
+      "week": 84.33999633789062,
+      "month": 83.08000183105469,
+      "bid": null,
+      "ask": null
+    },
+    "BZ=F": {
+      "price": 88.43,
+      "prev": 90.1500015258789,
+      "week": 93.9000015258789,
+      "month": 95.44000244140625,
+      "bid": null,
+      "ask": null
+    },
+    "ZR=F": {
+      "price": 19.785,
+      "prev": 19.579999923706055,
+      "week": 19.299999237060547,
+      "month": 18.809999465942383,
+      "bid": null,
+      "ask": null
+    },
+    "ZS=F": {
+      "price": 1257.5,
+      "prev": 1256.75,
+      "week": 1267.5,
+      "month": 1266.25,
+      "bid": null,
+      "ask": null
+    },
+    "ZL=F": {
+      "price": 58.84,
+      "prev": 58.09000015258789,
+      "week": 57.849998474121094,
+      "month": 58.86000061035156,
+      "bid": null,
+      "ask": null
+    },
+    "ZM=F": {
+      "price": 337.9,
+      "prev": 334.1000061035156,
+      "week": 338.8999938964844,
+      "month": 366.29998779296875,
+      "bid": null,
+      "ask": null
+    },
+    "ZW=F": {
+      "price": 544.25,
+      "prev": 538,
+      "week": 547.5,
+      "month": 566.5,
+      "bid": null,
+      "ask": null
+    },
+    "KE=F": {
+      "price": 587,
+      "prev": 579,
+      "week": 593.5,
+      "month": 608,
+      "bid": null,
+      "ask": null
+    }
   }
 }
