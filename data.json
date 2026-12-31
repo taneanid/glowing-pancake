@@ -1,86 +1,86 @@
 {
   "date": "2026-12-31",
-  "fetchedAt": "11.51 WIB",
+  "fetchedAt": "12.49 WIB",
   "goldSellK": 21627,
   "usdBi": null,
   "futures": {
     "GC=F": {
-      "price": 3587.8,
+      "price": 3588,
       "prev": 3533.60009765625,
       "week": 3618.60009765625,
-      "month": 3665.800048828125,
+      "month": 3627.699951171875,
       "bid": null,
       "ask": null
     },
     "SI=F": {
-      "price": 42.235,
+      "price": 42.355,
       "prev": 40.27399826049805,
       "week": 41.46099853515625,
-      "month": 42.917999267578125,
+      "month": 42.79800033569336,
       "bid": null,
       "ask": null
     },
     "CL=F": {
-      "price": 79.18,
+      "price": 79.19,
       "prev": 76.36000061035156,
       "week": 81.29000091552734,
-      "month": 82.4000015258789,
+      "month": 86.41000366210938,
       "bid": null,
       "ask": null
     },
     "BZ=F": {
-      "price": 87.32,
+      "price": 87.27,
       "prev": 87.02999877929688,
       "week": 90.6500015258789,
-      "month": 95.66000366210938,
+      "month": 94.79000091552734,
       "bid": null,
       "ask": null
     },
     "ZR=F": {
       "price": 19.95,
-      "prev": 19.440000534057617,
+      "prev": 19.614999771118164,
       "week": 19.3700008392334,
-      "month": 18.559999465942383,
+      "month": 18.69499969482422,
       "bid": null,
       "ask": null
     },
     "ZS=F": {
-      "price": 1268.5,
+      "price": 1268.25,
       "prev": 1266.25,
       "week": 1284.75,
-      "month": 1261,
+      "month": 1271,
       "bid": null,
       "ask": null
     },
     "ZL=F": {
-      "price": 58.95,
+      "price": 58.96,
       "prev": 57.58000183105469,
       "week": 57.900001525878906,
-      "month": 58.45000076293945,
+      "month": 59.40999984741211,
       "bid": null,
       "ask": null
     },
     "ZM=F": {
-      "price": 343.1,
+      "price": 343.2,
       "prev": 341.70001220703125,
       "week": 344,
-      "month": 364.6000061035156,
+      "month": 367.5,
       "bid": null,
       "ask": null
     },
     "ZW=F": {
-      "price": 552.5,
+      "price": 553,
       "prev": 551,
       "week": 553.25,
-      "month": 560.5,
+      "month": 564.5,
       "bid": null,
       "ask": null
     },
     "KE=F": {
-      "price": 591,
+      "price": 591.75,
       "prev": 589.5,
       "week": 597.25,
-      "month": 599.5,
+      "month": 609,
       "bid": null,
       "ask": null
     }
